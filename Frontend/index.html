@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATM Simulation</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container atm-container">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="atm-machine">
+                    <div class="atm-header">
+                        <h1>ATM SIMULATION</h1>
+                    </div>
+                    
+                    <div id="login-screen" class="atm-screen">
+                        <h2>Welcome</h2>
+                        <div class="mb-3">
+                            <label for="accountNumber" class="form-label">Account Number</label>
+                            <input type="text" class="form-control" id="accountNumber" placeholder="Enter account number">
+                        </div>
+                        <div class="mb-3">
+                            <label for="pin" class="form-label">PIN</label>
+                            <input type="password" class="form-control" id="pin" placeholder="Enter PIN">
+                        </div>
+                        <button id="login-btn" class="btn btn-primary">Login</button>
+                        <div id="login-error" class="error-message mt-2"></div>
+                    </div>
+                    
+                    <div id="main-menu" class="atm-screen" style="display: none;">
+                        <h2>Main Menu</h2>
+                        <div class="d-grid gap-2">
+                            <button id="balance-btn" class="btn btn-menu">Check Balance</button>
+                            <button id="deposit-btn" class="btn btn-menu">Deposit</button>
+                            <button id="withdraw-btn" class="btn btn-menu">Withdraw</button>
+                            <button id="history-btn" class="btn btn-menu">Transaction History</button>
+                            <button id="logout-btn" class="btn btn-danger">Logout</button>
+                        </div>
+                    </div>
+                    
+                    <div id="balance-screen" class="atm-screen" style="display: none;">
+                        <h2>Account Balance</h2>
+                        <div class="balance-display">
+                            <p>Your current balance is:</p>
+                            <h3 id="balance-amount">0.00</h3>
+                        </div>
+                        <button id="balance-back-btn" class="btn btn-secondary">Back</button>
+                    </div>
+                    
+                    <div id="deposit-screen" class="atm-screen" style="display: none;">
+                        <h2>Deposit</h2>
+                        <div class="mb-3">
+                            <label for="deposit-amount" class="form-label">Amount</label>
+                            <input type="number" class="form-control" id="deposit-amount" placeholder="Enter amount">
+                        </div>
+                        <button id="deposit-submit-btn" class="btn btn-primary">Submit</button>
+                        <button id="deposit-back-btn" class="btn btn-secondary">Back</button>
+                        <div id="deposit-message" class="message mt-2"></div>
+                    </div>
+                    
+                    <div id="withdraw-screen" class="atm-screen" style="display: none;">
+                        <h2>Withdraw</h2>
+                        <div class="mb-3">
+                            <label for="withdraw-amount" class="form-label">Amount</label>
+                            <input type="number" class="form-control" id="withdraw-amount" placeholder="Enter amount">
+                        </div>
+                        <div class="quick-amounts">
+                            <button class="btn btn-outline-primary quick-amount" data-amount="20">20</button>
+                            <button class="btn btn-outline-primary quick-amount" data-amount="50">50</button>
+                            <button class="btn btn-outline-primary quick-amount" data-amount="100">100</button>
+                        </div>
+                        <button id="withdraw-submit-btn" class="btn btn-primary">Submit</button>
+                        <button id="withdraw-back-btn" class="btn btn-secondary">Back</button>
+                        <div id="withdraw-message" class="message mt-2"></div>
+                    </div>
+                    
+                    <div id="history-screen" class="atm-screen" style="display: none;">
+                        <h2>Transaction History</h2>
+                        <div class="history-display" id="transaction-history">
+                            No transactions available.
+                        </div>
+                        <button id="history-back-btn" class="btn btn-secondary">Back</button>
+                    </div>
+                    
+                    <div class="atm-keypad">
+                        <div class="keypad-row">
+                            <button class="btn btn-keypad" data-value="1">1</button>
+                            <button class="btn btn-keypad" data-value="2">2</button>
+                            <button class="btn btn-keypad" data-value="3">3</button>
+                        </div>
+                        <div class="keypad-row">
+                            <button class="btn btn-keypad" data-value="4">4</button>
+                            <button class="btn btn-keypad" data-value="5">5</button>
+                            <button class="btn btn-keypad" data-value="6">6</button>
+                        </div>
+                        <div class="keypad-row">
+                            <button class="btn btn-keypad" data-value="7">7</button>
+                            <button class="btn btn-keypad" data-value="8">8</button>
+                            <button class="btn btn-keypad" data-value="9">9</button>
+                        </div>
+                        <div class="keypad-row">
+                            <button class="btn btn-keypad" data-value="clear">Clear</button>
+                            <button class="btn btn-keypad" data-value="0">0</button>
+                            <button class="btn btn-keypad" data-value="backspace">⌫</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</body>
+<script>
+    const screens = {
+        login: document.getElementById("login-screen"),
+        menu: document.getElementById("main-menu"),
+        balance: document.getElementById("balance-screen"),
+        deposit: document.getElementById("deposit-screen"),
+        withdraw: document.getElementById("withdraw-screen"),
+        history: document.getElementById("history-screen"),
+    };
+
+    function showScreen(screenName) {
+        Object.values(screens).forEach(screen => screen.style.display = "none");
+        screens[screenName].style.display = "block";
+    }
+
+    // Login simulation (you can link this with backend AJAX later)
+    document.getElementById("login-btn").addEventListener("click", () => {
+        const pin = document.getElementById("pin").value;
+        const account = document.getElementById("accountNumber").value;
+
+        if (pin === "1234" && account === "8420") {
+            showScreen("menu");
+        } else {
+            document.getElementById("login-error").innerText = "Invalid PIN or Account Number";
+        }
+    });
+
+    // Navigation Buttons
+    document.getElementById("balance-btn").onclick = () => showScreen("balance");
+    document.getElementById("deposit-btn").onclick = () => showScreen("deposit");
+    document.getElementById("withdraw-btn").onclick = () => showScreen("withdraw");
+    document.getElementById("history-btn").onclick = () => showScreen("history");
+    document.getElementById("logout-btn").onclick = () => showScreen("login");
+
+    // Back Buttons
+    document.getElementById("balance-back-btn").onclick = () => showScreen("menu");
+    document.getElementById("deposit-back-btn").onclick = () => showScreen("menu");
+    document.getElementById("withdraw-back-btn").onclick = () => showScreen("menu");
+    document.getElementById("history-back-btn").onclick = () => showScreen("menu");
+
+    // Quick Amount Buttons
+    document.querySelectorAll(".quick-amount").forEach(btn => {
+        btn.addEventListener("click", () => {
+            document.getElementById("withdraw-amount").value = btn.dataset.amount;
+        });
+    });
+</script>
+
+</html>

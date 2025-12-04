@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ATM Dashboard</title>
+  <link rel="stylesheet" href="bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+  <div class="container mt-5">
+    <h2 class="text-center mb-4"> Welcome to ATM Dashboard</h2>
+    <div class="row g-4">
+      <div class="col-md-6">
+        <form action="http://localhost:8080/ATM/deposit" method="POST" class="p-3 bg-white rounded shadow">
+          <h5>Deposit</h5>
+          <input type="number" name="amount" class="form-control mb-3" placeholder="Enter amount" required>
+          <button class="btn btn-primary w-100">Deposit</button>
+        </form>
+      </div>
+      <div class="col-md-6">
+        <form action="http://localhost:8080/ATM/withdraw" method="POST" class="p-3 bg-white rounded shadow">
+          <h5>Withdraw</h5>
+          <input type="number" name="amount" class="form-control mb-3" placeholder="Enter amount" required>
+          <button class="btn btn-danger w-100">Withdraw</button>
+        </form>
+      </div>
+      <div class="col-md-6">
+        <form action="http://localhost:8080/ATM/balance" method="GET" class="p-3 bg-white rounded shadow">
+          <h5>Check Balance</h5>
+          <button class="btn btn-success w-100">Show Balance</button>
+        </form>
+      </div>
+      <div class="col-md-6">
+        <form action="http://localhost:8080/ATM/history" method="GET" class="p-3 bg-white rounded shadow">
+          <h5>Transaction History</h5>
+          <button class="btn btn-secondary w-100">View History</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
